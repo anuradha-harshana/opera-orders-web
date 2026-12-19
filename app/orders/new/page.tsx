@@ -12,6 +12,7 @@ export default function NewOrderPage() {
   }
   return <main>
     <h1>New order</h1>
+    <p>New orders start as placed.</p>
     <input value={item} onChange={event => setItem(event.target.value)} placeholder="Item" />
     <input type="number" value={quantity} onChange={event => setQuantity(Number(event.target.value))} />
     <button type="button" onClick={() => void place()}>Place order</button>
