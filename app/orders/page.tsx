@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-type Order = { id: string; item: string; quantity: number };
+type Order = { id: string; item: string; quantity: number; status: 'placed' | 'shipped' };
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -11,6 +11,6 @@ export default function OrdersPage() {
   }, []);
   return <main>
     <h1>Orders</h1>
-    <ul>{orders.map(order => <li key={order.id}><Link href={`/orders/${order.id}`}>{order.item} × {order.quantity}</Link></li>)}</ul>
+    <ul>{orders.map(order => <li key={order.id}><Link href={`/orders/${order.id}`}>{order.item} × {order.quantity}</Link> · {order.status}</li>)}</ul>
   </main>;
 }
